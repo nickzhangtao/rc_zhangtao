@@ -1,0 +1,9 @@
+# Ignore everything
+/*
+
+# Keep these
+!/.gitignore
+!/notification-service/
+
+# OS files
+.DS_Store
