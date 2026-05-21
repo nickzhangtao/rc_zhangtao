@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Service 文档</title>
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 16px;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: -60px auto 60px;
+            padding: 0 20px;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1), 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .card h2 {
+            font-size: 1.25em;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        
+        .card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .card .arrow {
+            margin-top: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .features {
+            margin-top: 60px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 1.5em;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .feature h3 {
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>📬 Notification Service</h1>
+        <p>企业内部 HTTP 通知投递服务，接收业务系统的通知请求，可靠地投递到外部目标地址</p>
+    </div>
+    
+    <div class="container">
+        <div class="cards">
+            <a href="DESIGN.html" class="card">
+                <div class="card-icon">📐</div>
+                <h2>设计文档</h2>
+                <p>系统架构、核心组件、数据模型、可靠性设计、演进路径等完整技术文档</p>
+                <div class="arrow">查看文档 →</div>
+            </a>
+            
+            <a href="AI-USAGE.html" class="card">
+                <div class="card-icon">🤖</div>
+                <h2>AI 使用说明</h2>
+                <p>AI 在开发中的帮助、被拒绝的建议、以及我自己做出的关键决策</p>
+                <div class="arrow">查看说明 →</div>
+            </a>
+        </div>
+        
+        <div class="features">
+            <h2>核心特性</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>可靠投递</h3>
+                    <p>先持久化再异步投递<br>At-Least-Once 语义</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔄</div>
+                    <h3>指数退避重试</h3>
+                    <p>失败后按 5s, 10s, 20s...<br>递增重试直到成功</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>熔断保护</h3>
+                    <p>按目标主机熔断<br>防止雪崩效应</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>状态可查</h3>
+                    <p>任意时刻查询<br>任务投递状态</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Notification Service &copy; 2026 | Spring Boot 3.x + Java 17</p>
+    </footer>
+</body>
+</html>
